@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../generated/tablero-client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("TABLERO_DATABASE_URL")
+}
+
+model BoardMeta {
+  id       Int    @id
+  theme    String @default("dark")
+  revision Int    @default(0)
+}
+
+model BoardProject {
+  id          String        @id
+  name        String
+  description String        @default("")
+  color       String
+  createdAt   String
+  updatedAt   String
+  columns     BoardColumn[]
+  tasks       BoardTask[]
+}
+
+model BoardColumn {
+  id        String       @id
+  projectId String
+  title     String
+  sortOrder Int
+  isDone    Boolean      @default(false)
+  color     String       @default("")
+  project   BoardProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model BoardLabel {
+  id     String           @id
+  name   String
+  color  String
+  tasks  BoardTaskLabel[]
+}
+
+model BoardTask {
+  id             String           @id
+  projectId      String
+  columnId       String
+  title          String
+  description    String           @default("")
+  priority       String
+  dueDate        String?
+  sortOrder      Int
+  timeSpentMs    Int              @default(0)
+  timerStartedAt String?
+  createdAt      String
+  updatedAt      String
+  project        BoardProject     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  labels         BoardTaskLabel[]
+  subtasks       BoardSubtask[]
+}
+
+model BoardTaskLabel {
+  taskId  String
+  labelId String
+  task    BoardTask  @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  label   BoardLabel @relation(fields: [labelId], references: [id], onDelete: Cascade)
+
+  @@id([taskId, labelId])
+}
+
+model BoardSubtask {
+  id        String    @id
+  taskId    String
+  title     String
+  done      Boolean   @default(false)
+  sortOrder Int
+  task      BoardTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}

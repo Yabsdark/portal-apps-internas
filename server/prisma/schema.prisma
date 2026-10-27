@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  username           String   @unique
+  displayName        String
+  passwordHash       String
+  role               String
+  isActive           Boolean  @default(true)
+  mustChangePassword Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  permissions        Permission[] @relation("UserPermissions")
+  grantedPermissions Permission[] @relation("GrantedBy")
+  usageSessions      UsageSession[]
+  auditLogs          AuditLog[]   @relation("AuditActor")
+  licencias          LicenciaUnificador[]
+}
+
+model App {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String   @default("")
+  icon        String   @default("")
+  launchType  String
+  routePath   String?
+  externalUrl String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  permissions   Permission[]
+  usageSessions UsageSession[]
+}
+
+model Permission {
+  id        String   @id @default(cuid())
+  userId    String
+  appId     String
+  grantedBy String?
+  grantedAt DateTime @default(now())
+
+  user    User  @relation("UserPermissions", fields: [userId], references: [id], onDelete: Cascade)
+  app     App   @relation(fields: [appId], references: [id], onDelete: Cascade)
+  granter User? @relation("GrantedBy", fields: [grantedBy], references: [id], onDelete: SetNull)
+
+  @@unique([userId, appId])
+}
+
+model UsageSession {
+  id              String    @id @default(cuid())
+  userId          String
+  appId           String
+  trackerToken    String    @unique
+  startedAt       DateTime  @default(now())
+  endedAt         DateTime?
+  lastHeartbeatAt DateTime  @default(now())
+  activeSeconds   Int       @default(0)
+  idleSeconds     Int       @default(0)
+  status          String    @default("active")
+  closeReason     String?
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  app        App         @relation(fields: [appId], references: [id], onDelete: Cascade)
+  idleEvents IdleEvent[]
+
+  @@index([userId, startedAt])
+  @@index([appId, startedAt])
+  @@index([status, lastHeartbeatAt])
+}
+
+model IdleEvent {
+  id             String    @id @default(cuid())
+  usageSessionId String
+  startedAt      DateTime  @default(now())
+  endedAt        DateTime?
+
+  usageSession UsageSession @relation(fields: [usageSessionId], references: [id], onDelete: Cascade)
+}
+
+model LicenciaUnificador {
+  id          String    @id @default(cuid())
+  userId      String?
+  machineCode String
+  licensee    String    @default("")
+  days        Int       @default(30)
+  token       String    @default("")
+  status      String    @default("pendiente")
+  createdAt   DateTime  @default(now())
+  issuedAt    DateTime?
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([machineCode])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  targetType String
+  targetId   String?
+  detail     String   @default("")
+  createdAt  DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+server/generated/
+.env
+.env.local
+.env.*.local
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+.DS_Store
+__pycache__/
+.venv/

@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --color-ink: #10141b;
+  --color-panel: #181e28;
+  --color-panel-2: #202836;
+  --color-line: #2c3544;
+  --color-amber: #e6a23c;
+  --color-mist: #a7b3c6;
+  --color-foam: #e8edf5;
+  --color-danger: #e36b6b;
+  --color-ok: #3cbf8f;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-foam);
+  background:
+    radial-gradient(900px 420px at 0% -10%, rgba(230, 162, 60, 0.16), transparent 55%),
+    var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.tablero-root {
+  height: 100%;
+  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
