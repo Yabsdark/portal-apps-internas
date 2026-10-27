@@ -148,3 +148,9 @@ npm run tablero:migrate
 ```
 
 `TABLERO_DATABASE_URL` en `server/.env` apunta a ese archivo. Quien no tenga el permiso recibe 403 en `/api/tablero`. Varios navegadores de la red ven el mismo tablero: el cliente guarda los cambios y consulta el estado cada segundo y medio.
+
+## Otra computadora, por WireGuard
+
+El portal puede correr en una Ubuntu distinta y abrirse solo por VPN. Los archivos y los pasos están en `deploy/vpn/PASOS.md`. La dirección, ya conectados, es `http://10.8.0.1:4000`.
+
+Ese repositorio es privado: los `.conf` traen las claves privadas de WireGuard. No lo hagas público.

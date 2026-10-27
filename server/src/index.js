@@ -30,6 +30,6 @@ const sweeper = setInterval(() => {
 }, 30_000);
 sweeper.unref();
 
-app.listen(env.port, "0.0.0.0", () => {
-  console.log(`Portal API escuchando en http://0.0.0.0:${env.port}`);
+app.listen(env.port, env.bindHost, () => {
+  console.log(`Portal API escuchando en http://${env.bindHost}:${env.port}`);
 });

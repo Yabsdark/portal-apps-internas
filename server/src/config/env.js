@@ -7,6 +7,7 @@ export function getEnv() {
   return {
     nodeEnv: process.env.NODE_ENV || "development",
     port: Number(process.env.PORT || 4000),
+    bindHost: process.env.BIND_HOST || "0.0.0.0",
     jwtSecret,
     clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
     heartbeatTimeoutMs: Number(process.env.HEARTBEAT_TIMEOUT_MS || 120000),

@@ -1,0 +1,14 @@
+[Unit]
+Description=Portal de aplicaciones internas
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/portal-apps-internas/server
+EnvironmentFile=/opt/portal-apps-internas/server/.env
+ExecStart=/usr/bin/node src/index.js
+Restart=on-failure
+User=portal
+
+[Install]
+WantedBy=multi-user.target
