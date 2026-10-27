@@ -14,11 +14,17 @@ export function UserDashboard() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  function cargar() {
+    setLoading(true);
+    setError("");
     api("/api/apps/mine")
       .then((data) => setApps(data.apps))
       .catch((requestError) => setError(requestError.message))
       .finally(() => setLoading(false));
+  }
+
+  useEffect(() => {
+    cargar();
   }, []);
 
   async function onOpen(app) {
@@ -58,6 +64,12 @@ export function UserDashboard() {
           <p className="mx-auto mt-2 max-w-md text-sm text-mist">
             Cuando el administrador te dé acceso, aparecerán aquí.
           </p>
+          <div className="mt-6 flex justify-center gap-2">
+            {user.role === "admin" ? (
+              <Button onClick={() => navigate("/admin/permisos")}>Asignar programas</Button>
+            ) : null}
+            <Button variant="ghost" onClick={cargar}>Actualizar</Button>
+          </div>
         </section>
       ) : null}
 

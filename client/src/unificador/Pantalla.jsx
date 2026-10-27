@@ -115,9 +115,7 @@ function Paquete({ titulo, detalle, listo, href }) {
       <p className="font-medium">{titulo}</p>
       <p className="mt-1 text-sm text-mist">{detalle}</p>
       {listo ? (
-        <a className="mt-4 inline-flex" href={href}>
-          <Button type="button">Descargar</Button>
-        </a>
+        <Button className="mt-4" href={href}>Descargar</Button>
       ) : (
         <p className="mt-4 text-sm text-amber">Todavía no está publicado en el servidor.</p>
       )}

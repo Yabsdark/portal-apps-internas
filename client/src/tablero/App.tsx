@@ -204,7 +204,20 @@ function BackupPanel() {
                     </button>
                   </li>
                 ))}
-                {files.length === 0 && <li className="text-sm text-stone-500">Todavía no hay respaldos.</li>}
+                {files.length === 0 && (
+                  <li>
+                    <button
+                      type="button"
+                      className="w-full rounded-2xl px-3 py-2 text-left text-sm ring-1 ring-stone-200 dark:ring-stone-700"
+                      onClick={() => {
+                        setOpen(false)
+                        void save()
+                      }}
+                    >
+                      Todavía no hay respaldos. Hacer el primero.
+                    </button>
+                  </li>
+                )}
               </ul>
             </motion.div>
           </motion.div>
@@ -278,6 +291,9 @@ function SidebarBody({
           value={labelName}
           onChange={(e) => setLabelName(e.target.value)}
         />
+        <button className="rounded-xl px-3 text-sm ring-1 ring-stone-300 dark:ring-stone-700" type="submit">
+          Agregar
+        </button>
       </form>
     </div>
   )

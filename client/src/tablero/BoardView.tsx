@@ -144,6 +144,7 @@ export function BoardView({
             tasks={tasks.filter((task) => task.projectId === project.id && visible(task))}
             columns={columns}
             onOpen={setOpenTask}
+            onShowKanban={() => setMode('kanban')}
           />
         ) : (
         <div className="min-w-0 flex-1 overflow-x-auto px-4 pb-6">
@@ -151,15 +152,15 @@ export function BoardView({
             <SortableContext items={columns.map((c) => c.id)} strategy={horizontalListSortingStrategy}>
               <div className="flex h-full min-h-[60vh] gap-3">
                 {columns.map((column) => {
-                  const columnTasks = tasks
-                    .filter((t) => t.projectId === project.id && t.columnId === column.id && visible(t))
-                    .sort((a, b) => a.order - b.order)
+                  const inColumn = tasks.filter((t) => t.projectId === project.id && t.columnId === column.id)
+                  const columnTasks = inColumn.filter(visible).sort((a, b) => a.order - b.order)
                   return (
                     <ColumnCard
                       key={column.id}
                       column={column}
                       canDelete={columns.length > 1}
                       tasks={columnTasks}
+                      hiddenByFilter={inColumn.length > 0 && columnTasks.length === 0}
                       subtasks={subtasks}
                       labels={labels}
                       now={now}
@@ -167,6 +168,7 @@ export function BoardView({
                       onColor={(color) => setColumnColor(project.id, column.id, color)}
                       onDelete={() => deleteColumn(project.id, column.id)}
                       onAdd={() => setOpenTask(addTask(project.id, column.id))}
+                      onClearFilters={() => setFilters(emptyFilters)}
                       onOpen={setOpenTask}
                     />
                   )
@@ -278,6 +280,7 @@ function ColumnCard({
   column,
   canDelete,
   tasks,
+  hiddenByFilter,
   subtasks,
   labels,
   now,
@@ -285,11 +288,13 @@ function ColumnCard({
   onColor,
   onDelete,
   onAdd,
+  onClearFilters,
   onOpen,
 }: {
   column: { id: string; title: string; isDone: boolean; color?: string }
   canDelete: boolean
   tasks: Task[]
+  hiddenByFilter: boolean
   subtasks: ReturnType<typeof useStore.getState>['subtasks']
   labels: ReturnType<typeof useStore.getState>['labels']
   now: number
@@ -297,6 +302,7 @@ function ColumnCard({
   onColor: (color: string) => void
   onDelete: () => void
   onAdd: () => void
+  onClearFilters: () => void
   onOpen: (id: string) => void
 }) {
   const { setNodeRef, attributes, listeners, transform, transition } = useSortable({
@@ -353,6 +359,16 @@ function ColumnCard({
             {tasks.map((task) => (
               <TaskCard key={task.id} task={task} subtasks={subtasks} labels={labels} now={now} onOpen={() => onOpen(task.id)} />
             ))}
+            {tasks.length === 0 && hiddenByFilter ? (
+              <button type="button" className="rounded-2xl border border-dashed border-stone-300 px-3 py-6 text-left text-sm text-stone-500 dark:border-stone-700" onClick={onClearFilters}>
+                Nada con este filtro. Quitar filtros.
+              </button>
+            ) : null}
+            {tasks.length === 0 && !hiddenByFilter ? (
+              <button type="button" className="rounded-2xl border border-dashed border-stone-300 px-3 py-6 text-left text-sm text-stone-500 dark:border-stone-700" onClick={onAdd}>
+                Sin tareas. Agregar una.
+              </button>
+            ) : null}
           </div>
         </DropZone>
       </SortableContext>

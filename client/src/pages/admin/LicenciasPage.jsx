@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../../api/client.js";
 import { Button, ErrorText, PageHeader, fieldClass } from "../../components/ui.jsx";
 import { formatDateTime } from "../../lib/format.js";
@@ -108,7 +109,12 @@ export function LicenciasPage() {
           <tbody>
             {solicitudes.length === 0 ? (
               <tr>
-                <td className="px-4 py-6 text-mist" colSpan={6}>Nadie ha pedido el programa todavía.</td>
+                <td className="px-4 py-6 text-mist" colSpan={6}>
+                  <p>Nadie ha pedido el programa todavía.</p>
+                  <Link to="/apps/unificador" className="mt-3 inline-flex items-center justify-center rounded-lg bg-amber px-4 py-2 text-sm font-semibold text-ink">
+                    Abrir Unificador
+                  </Link>
+                </td>
               </tr>
             ) : solicitudes.map((fila) => (
               <tr key={fila.id} className="border-t border-line align-top">

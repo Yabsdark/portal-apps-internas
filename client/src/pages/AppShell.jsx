@@ -11,6 +11,7 @@ import { PantallaUnificador } from "../unificador/Pantalla.jsx";
 import { PantallaConsiliaciones } from "../consiliaciones/Pantalla.jsx";
 import { PantallaVaciado } from "../vaciado/Pantalla.jsx";
 import { PantallaDictamenes } from "../dictamenes/Pantalla.jsx";
+import { PantallaNomina } from "../nomina/Pantalla.jsx";
 
 export function AppShell() {
   const { slug } = useParams();
@@ -101,10 +102,12 @@ function InternalModule({ app }) {
             <PantallaVaciado />
           ) : app.slug === "dictamenes-anexo-3" ? (
             <PantallaDictamenes />
+          ) : app.slug === "recalculo-nomina" ? (
+            <PantallaNomina />
           ) : (
             <div className="mt-8 rounded-2xl border border-dashed border-line bg-ink/50 p-6 text-sm leading-6 text-mist">
-              Área del módulo. Aquí se monta la interfaz propia del programa.
-              Mientras esta pantalla está abierta, el portal cuenta el tiempo y pausa el contador si no hay teclado, mouse ni scroll.
+              <p>Este programa todavía no tiene pantalla propia dentro del portal.</p>
+              <Button className="mt-4" onClick={() => navigate("/")}>Volver al portal</Button>
             </div>
           )}
         </div>

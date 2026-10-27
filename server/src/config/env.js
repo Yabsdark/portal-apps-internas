@@ -20,5 +20,7 @@ export function getEnv() {
     vaciadoRoot: process.env.VACIADO_ROOT || "/home/ti/Documentos/Vaciado-Gastos",
     pythonDictamenes: process.env.PYTHON_DICTAMENES || "python3",
     dictamenesRoot: process.env.DICTAMENES_ROOT || "/home/ti/Documentos/DICTAMENES-ANEXO-3",
+    pythonNomina: process.env.PYTHON_NOMINA || "python3",
+    nominaRoot: process.env.NOMINA_ROOT || "/home/ti/Documentos/Recalculo-Nomina",
   };
 }

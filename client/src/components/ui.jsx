@@ -1,14 +1,19 @@
-export function Button({ variant = "primary", className = "", type = "button", ...props }) {
+export function Button({ variant = "primary", className = "", type = "button", href, ...props }) {
   const styles = {
     primary: "bg-amber text-ink hover:brightness-110",
     ghost: "border border-line bg-transparent text-foam hover:bg-panel-2",
     danger: "bg-danger/15 text-danger hover:bg-danger/25",
   };
+  const classes = `inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${styles[variant]} ${className}`;
+
+  if (href) {
+    return <a href={href} className={classes} {...props} />;
+  }
 
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${styles[variant]} ${className}`}
+      className={classes}
       {...props}
     />
   );

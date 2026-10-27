@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../../api/client.js";
 import { Button, ErrorText, Field, PageHeader, fieldClass } from "../../components/ui.jsx";
 import { closeLabels, formatDateTime, formatDuration, statusLabels } from "../../lib/format.js";
@@ -101,7 +102,26 @@ export function ReportsPage() {
             ))}
             {sessions.length === 0 ? (
               <tr>
-                <td className="px-4 py-8 text-mist" colSpan={8}>No hay sesiones para ese filtro.</td>
+                <td className="px-4 py-8 text-mist" colSpan={8}>
+                  <p>No hay sesiones para ese filtro.</p>
+                  <div className="mt-3">
+                    {filters.userId || filters.appId || filters.from || filters.to ? (
+                      <Button
+                        variant="ghost"
+                        onClick={() => {
+                          setFilters(emptyFilters);
+                          load(emptyFilters).catch((requestError) => setError(requestError.message));
+                        }}
+                      >
+                        Quitar filtros
+                      </Button>
+                    ) : (
+                      <Link to="/" className="inline-flex items-center justify-center rounded-lg bg-amber px-4 py-2 text-sm font-semibold text-ink">
+                        Abrir un programa
+                      </Link>
+                    )}
+                  </div>
+                </td>
               </tr>
             ) : null}
           </tbody>

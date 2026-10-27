@@ -98,7 +98,13 @@ export function ProjectsView({ onOpen }: { onOpen: (id: string) => void }) {
         </AnimatePresence>
       </motion.div>
       {projects.length === 0 && (
-        <p className="mt-10 text-stone-500">Todavía no hay proyectos. Crea el primero.</p>
+        <button
+          type="button"
+          className="mt-10 w-full rounded-3xl border border-dashed border-stone-300 px-6 py-16 text-stone-500 dark:border-stone-700"
+          onClick={() => setEditing('new')}
+        >
+          Todavía no hay proyectos. Crea el primero.
+        </button>
       )}
       <AnimatePresence>
         {editing && (
@@ -142,6 +148,7 @@ function ProjectDialog({
   const [name, setName] = useState(initial.name)
   const [description, setDescription] = useState(initial.description)
   const [color, setColor] = useState(initial.color)
+  const [aviso, setAviso] = useState('')
   return (
     <motion.div
       className="fixed inset-0 z-40 grid place-items-end bg-stone-950/40 p-0 sm:place-items-center sm:p-6"
@@ -158,7 +165,11 @@ function ProjectDialog({
         onClick={(e) => e.stopPropagation()}
         onSubmit={(e) => {
           e.preventDefault()
-          onSave({ name, description, color })
+          if (!name.trim()) {
+            setAviso('Escribe un nombre.')
+            return
+          }
+          onSave({ name: name.trim(), description, color })
         }}
       >
         <h3 className="font-serif text-2xl">{title}</h3>
@@ -168,9 +179,13 @@ function ProjectDialog({
             autoFocus
             className="mt-1 w-full rounded-xl border border-stone-200 bg-white px-3 py-2 dark:border-stone-700 dark:bg-stone-950"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value)
+              if (aviso) setAviso('')
+            }}
           />
         </label>
+        {aviso ? <p className="mt-2 text-sm text-rose-600">{aviso}</p> : null}
         <label className="mt-3 block text-xs text-stone-500">
           Descripción
           <textarea

@@ -19,6 +19,7 @@ import { unificadorRouter } from "./routes/unificador.routes.js";
 import { consiliacionesRouter } from "./routes/consiliaciones.routes.js";
 import { vaciadoRouter } from "./routes/vaciado.routes.js";
 import { dictamenesRouter } from "./routes/dictamenes.routes.js";
+import { nominaRouter } from "./routes/nomina.routes.js";
 
 const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../client/dist");
 
@@ -85,6 +86,7 @@ export function createApp(env) {
   app.use("/api/consiliaciones", consiliacionesRouter);
   app.use("/api/vaciado", vaciadoRouter);
   app.use("/api/dictamenes", dictamenesRouter);
+  app.use("/api/nomina", nominaRouter);
 
   if (existsSync(clientDist)) {
     app.use(express.static(clientDist));

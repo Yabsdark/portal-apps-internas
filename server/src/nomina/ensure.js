@@ -2,22 +2,22 @@ import { prisma } from "../config/db.js";
 
 export async function ensureAppNomina() {
   const app = await prisma.app.upsert({
-    where: { slug: "nomina" },
+    where: { slug: "recalculo-nomina" },
     update: {
-      name: "Nómina",
+      name: "Recálculo de nómina",
       description: "Carga los PDF de nómina, los marca y descarga el Excel.",
       launchType: "internal",
-      routePath: "/apps/nomina",
+      routePath: "/apps/recalculo-nomina",
       externalUrl: null,
       isActive: true,
     },
     create: {
-      name: "Nómina",
-      slug: "nomina",
+      name: "Recálculo de nómina",
+      slug: "recalculo-nomina",
       description: "Carga los PDF de nómina, los marca y descarga el Excel.",
       icon: "file",
       launchType: "internal",
-      routePath: "/apps/nomina",
+      routePath: "/apps/recalculo-nomina",
       isActive: true,
     },
   });

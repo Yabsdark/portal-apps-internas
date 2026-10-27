@@ -9,6 +9,7 @@ import { ensureAppUnificador } from "./unificador/ensure.js";
 import { ensureAppConsiliaciones } from "./consiliaciones/ensure.js";
 import { ensureAppVaciado } from "./vaciado/ensure.js";
 import { ensureAppDictamenes } from "./dictamenes/ensure.js";
+import { ensureAppNomina } from "./nomina/ensure.js";
 
 const env = getEnv();
 const app = createApp(env);
@@ -20,6 +21,7 @@ await ensureAppUnificador();
 await ensureAppConsiliaciones();
 await ensureAppVaciado();
 await ensureAppDictamenes();
+await ensureAppNomina();
 
 const sweeper = setInterval(() => {
   sweepStaleSessions(env.heartbeatTimeoutMs).catch((error) => {

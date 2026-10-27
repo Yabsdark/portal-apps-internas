@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../../api/client.js";
 import { Button, ErrorText, Field, PageHeader, fieldClass } from "../../components/ui.jsx";
 
@@ -78,7 +79,11 @@ export function PermissionsPage() {
               </label>
             </li>
           ))}
-          {apps.length === 0 ? <li className="text-sm text-mist">Primero crea un programa.</li> : null}
+          {apps.length === 0 ? (
+            <li>
+              <Link to="/admin/programas" className="text-sm font-semibold text-amber">Crear un programa</Link>
+            </li>
+          ) : null}
         </ul>
         <div className="flex items-center gap-3">
           <Button type="submit" disabled={!userId}>Guardar permisos</Button>

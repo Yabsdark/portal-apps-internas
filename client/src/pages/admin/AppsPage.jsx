@@ -93,7 +93,7 @@ export function AppsPage() {
       <ErrorText>{error}</ErrorText>
       <form onSubmit={onSubmit} className="mt-4 grid gap-3 rounded-2xl border border-line bg-panel p-4 md:grid-cols-2">
         <Field label="Nombre">
-          <input className={fieldClass} value={form.name} onChange={(event) => updateName(event.target.value)} required />
+          <input id="programa-nombre" className={fieldClass} value={form.name} onChange={(event) => updateName(event.target.value)} required />
         </Field>
         <Field label="Slug">
           <input className={fieldClass} value={form.slug} onChange={(event) => { setSlugTouched(true); setForm({ ...form, slug: event.target.value }); }} required />
@@ -141,7 +141,13 @@ export function AppsPage() {
             </div>
           </li>
         ))}
-        {apps.length === 0 ? <li className="px-4 py-8 text-sm text-mist">Aún no hay programas.</li> : null}
+        {apps.length === 0 ? (
+          <li className="px-4 py-8">
+            <button type="button" className="text-sm font-semibold text-amber" onClick={() => document.getElementById("programa-nombre")?.focus()}>
+              Aún no hay programas. Crear el primero.
+            </button>
+          </li>
+        ) : null}
       </ul>
     </div>
   );
