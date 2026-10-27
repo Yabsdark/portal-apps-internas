@@ -151,6 +151,8 @@ npm run tablero:migrate
 
 ## Otra computadora, por WireGuard
 
-El portal puede correr en una Ubuntu distinta y abrirse solo por VPN. Los archivos y los pasos están en `deploy/vpn/PASOS.md`. La dirección, ya conectados, es `http://10.8.0.1:4000`.
+El portal puede correr en una Ubuntu distinta y abrirse solo por VPN. La guía ordenada está en [`docs/README.md`](docs/README.md): requisitos, copia, instalación, Python, clientes y el primer uso. La dirección, ya conectados, es `http://10.8.0.1:4000`.
+
+`deploy/vpn/PASOS.md` es el resumen corto de la misma VPN. Si algo no coincide, manda la carpeta `docs/`.
 
 Ese repositorio es privado: los `.conf` traen las claves privadas de WireGuard. No lo hagas público.

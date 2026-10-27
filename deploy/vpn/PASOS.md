@@ -1,5 +1,7 @@
 # Portal en otra Ubuntu, por WireGuard
 
+La guía completa, en orden, está en [`docs/README.md`](../../docs/README.md). Este archivo es el resumen de la VPN. Si un paso de aquí no alcanza (Python, Tablero, claves), sigue esa carpeta.
+
 Esta laptop solo dejó los archivos listos. La VPN y el portal se encienden en la Ubuntu nueva. Desde las otras computadoras se entra a `http://10.8.0.1:4000` después de conectar su archivo.
 
 El repositorio es privado. Estos `.conf` traen claves privadas. Si el repositorio se hace público, hay que generar claves nuevas.
