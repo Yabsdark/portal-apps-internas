@@ -132,6 +132,22 @@ PYTHON_NOMINA=/home/ti/Documentos/Recalculo-Nomina/.venv/bin/python
 NOMINA_ROOT=/home/ti/Documentos/Recalculo-Nomina
 ```
 
+## 90-1 eTool SAT
+
+```bash
+cd /home/ti/Documentos/90-Etolsaat
+python3 -m venv .venv
+.venv/bin/pip install -U pip
+.venv/bin/pip install -r requirements.txt
+```
+
+La carpeta tiene que traer `main.py`, `src/` y `plantilla/plantilla_90.xlsx`. El portal sube el Excel de eTool SAT y descarga el papel 90-1. La hoja por defecto es `Detalle Declaraciones`. Cada Excel puede pesar hasta 40 MB.
+
+```text
+PYTHON_ETOLSAAT=/home/ti/Documentos/90-Etolsaat/.venv/bin/python
+ETOLSAAT_ROOT=/home/ti/Documentos/90-Etolsaat
+```
+
 Reinicia el servicio después de guardar `server/.env`:
 
 ```bash
