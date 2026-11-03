@@ -37,6 +37,7 @@ El portal las arranca en la misma ruta que en esta laptop. Cópialas a la Ubuntu
 | `/home/ti/Documentos/Vaciado-Gastos` | `VACIADO_ROOT` | `requirements.txt`: lxml, openpyxl. |
 | `/home/ti/Documentos/DICTAMENES-ANEXO-3` | `DICTAMENES_ROOT` | `requirements.txt`: openpyxl. |
 | `/home/ti/Documentos/Recalculo-Nomina` | `NOMINA_ROOT` | `requirements.txt`: flet, pymupdf, pandas, openpyxl, xlsxwriter, numpy, google-genai, python-dotenv. La clave de Gemini va en su `.env`. |
+| `/home/ti/Documentos/90-Etolsaat` | `ETOLSAAT_ROOT` | `requirements.txt`: openpyxl. La plantilla va en `plantilla/plantilla_90.xlsx`. |
 | `/home/ti/Documentos/Respaldos-Tablero` | No es una variable. El tablero la usa al hacer o cargar un respaldo. | Ninguno. |
 
 El nombre `CONSILACIONES_ROOT` va así, sin la segunda `i`. El código y el ejemplo usan esa misma grafía. No la corrijas solo en un lado.

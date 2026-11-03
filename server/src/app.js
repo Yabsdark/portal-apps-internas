@@ -20,6 +20,7 @@ import { consiliacionesRouter } from "./routes/consiliaciones.routes.js";
 import { vaciadoRouter } from "./routes/vaciado.routes.js";
 import { dictamenesRouter } from "./routes/dictamenes.routes.js";
 import { nominaRouter } from "./routes/nomina.routes.js";
+import { etolsaatRouter } from "./routes/etolsaat.routes.js";
 
 const clientDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../client/dist");
 
@@ -87,6 +88,7 @@ export function createApp(env) {
   app.use("/api/vaciado", vaciadoRouter);
   app.use("/api/dictamenes", dictamenesRouter);
   app.use("/api/nomina", nominaRouter);
+  app.use("/api/etolsaat", etolsaatRouter);
 
   if (existsSync(clientDist)) {
     app.use(express.static(clientDist));

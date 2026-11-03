@@ -23,5 +23,7 @@ export function getEnv() {
     dictamenesRoot: process.env.DICTAMENES_ROOT || "/home/ti/Documentos/DICTAMENES-ANEXO-3",
     pythonNomina: process.env.PYTHON_NOMINA || "python3",
     nominaRoot: process.env.NOMINA_ROOT || "/home/ti/Documentos/Recalculo-Nomina",
+    pythonEtolsaat: process.env.PYTHON_ETOLSAAT || "python3",
+    etolsaatRoot: process.env.ETOLSAAT_ROOT || "/home/ti/Documentos/90-Etolsaat",
   };
 }
