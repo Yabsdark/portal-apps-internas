@@ -37,6 +37,7 @@ El portal las arranca en la misma ruta que en esta laptop. Cópialas a la Ubuntu
 | `/home/ti/Documentos/Vaciado-Gastos` | `VACIADO_ROOT` | `requirements.txt`: lxml, openpyxl. |
 | `/home/ti/Documentos/DICTAMENES-ANEXO-3` | `DICTAMENES_ROOT` | `requirements.txt`: openpyxl. |
 | `/home/ti/Documentos/Recalculo-Nomina` | `NOMINA_ROOT` | `requirements.txt`: flet, pymupdf, pandas, openpyxl, xlsxwriter, numpy, google-genai, python-dotenv. La clave de Gemini va en su `.env`. |
+| `/home/ti/Documentos/Programa-30` | `PROGRAMA30_ROOT` | `requirements.txt`: openpyxl. El paquete va en `came30/`. |
 | `/home/ti/Documentos/Respaldos-Tablero` | No es una variable. El tablero la usa al hacer o cargar un respaldo. | Ninguno. |
 
 El nombre `CONSILACIONES_ROOT` va así, sin la segunda `i`. El código y el ejemplo usan esa misma grafía. No la corrijas solo en un lado.
@@ -63,7 +64,7 @@ Si en la Ubuntu el usuario no es `ti`, puedes crear igual la ruta `/home/ti/Docu
 
 ## Lo que una instalación nueva no trae sola
 
-- El programa **Tablero**. El arranque crea 90-2, Unificador, Conciliaciones, Vaciado, Dictámenes y Recálculo de nómina. El Tablero hay que darlo de alta en el administrador con el slug `tablero`. El detalle está en [05. Primer uso](05-primer-uso.md).
+- El programa **Tablero**. El arranque crea 90-2, Unificador, Conciliaciones, Vaciado, Dictámenes, Recálculo de nómina y 30. El Tablero hay que darlo de alta en el administrador con el slug `tablero`. El detalle está en [05. Primer uso](05-primer-uso.md).
 - Los usuarios `ana`, `Pilar` y `Paulette`. El seed solo crea `admin`.
 - El historial del tablero. Hace falta copiar `estado.json` y correr `npm run tablero:migrate`. El instalador solo crea la base vacía.
 - Los entornos `.venv` de cada programa Python.
