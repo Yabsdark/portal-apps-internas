@@ -12,6 +12,7 @@ import { PantallaConsiliaciones } from "../consiliaciones/Pantalla.jsx";
 import { PantallaVaciado } from "../vaciado/Pantalla.jsx";
 import { PantallaDictamenes } from "../dictamenes/Pantalla.jsx";
 import { PantallaNomina } from "../nomina/Pantalla.jsx";
+import { PantallaPrograma30 } from "../programa30/Pantalla.jsx";
 
 export function AppShell() {
   const { slug } = useParams();
@@ -104,6 +105,8 @@ function InternalModule({ app }) {
             <PantallaDictamenes />
           ) : app.slug === "recalculo-nomina" ? (
             <PantallaNomina />
+          ) : app.slug === "30" ? (
+            <PantallaPrograma30 />
           ) : (
             <div className="mt-8 rounded-2xl border border-dashed border-line bg-ink/50 p-6 text-sm leading-6 text-mist">
               <p>Este programa todavía no tiene pantalla propia dentro del portal.</p>

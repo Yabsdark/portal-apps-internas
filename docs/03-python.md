@@ -132,6 +132,22 @@ PYTHON_NOMINA=/home/ti/Documentos/Recalculo-Nomina/.venv/bin/python
 NOMINA_ROOT=/home/ti/Documentos/Recalculo-Nomina
 ```
 
+## 30
+
+```bash
+cd /home/ti/Documentos/Programa-30
+python3 -m venv .venv
+.venv/bin/pip install -U pip
+.venv/bin/pip install -r requirements.txt
+```
+
+La carpeta trae `cruzar.py`, `launch.py` y el paquete `came30/`. El portal pide las sumarias CAME, la balanza al 30 de septiembre y la balanza final, y descarga el Excel del cruce. Cada archivo puede pesar hasta 40 MB.
+
+```text
+PYTHON_PROGRAMA30=/home/ti/Documentos/Programa-30/.venv/bin/python
+PROGRAMA30_ROOT=/home/ti/Documentos/Programa-30
+```
+
 Reinicia el servicio después de guardar `server/.env`:
 
 ```bash
